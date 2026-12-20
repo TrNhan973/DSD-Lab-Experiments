@@ -1,0 +1,32 @@
+# ---------- Quartus Prime ----------
+db/
+incremental_db/
+output_files/
+greybox_tmp/
+simulation/qsim/
+*.qws
+*.bak
+*.orig
+*.rej
+*.qarlog
+c5_pin_model_dump.txt
+PLLJ_PLLSPE_INFO.txt
+
+# ---------- ModelSim / Questa ----------
+work/
+*.wlf.lock
+vsim.wlf.lock
+transcript.bak
+modelsim.ini.bak
+
+# ---------- Icarus / misc simulators ----------
+*.vvp
+a.out
+
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
