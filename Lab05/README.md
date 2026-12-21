@@ -63,14 +63,14 @@ On the board the processor runs on CLOCK_50 with a clock enable `en`: one instru
 
 | Folder | Files |
 |---|---|
-| `rtl/` | `mux2`, `adder`, `sl2`, `signext`, `flopr`, `flopenr`, `regfile`, `alu`, `aludec`, `maindec`, `controller`, `datapath`, `mips`, `imem`, `dmem`, `top`, `fetch` |
-| `exp6/` | `maindec`, `aludec`, `controller`, `immext`, `datapath`, `mips` with bne and ori |
-| `board/` | `lab8_top.v`, `lab8_top_exp6.v`, `lab8_board.v` (`hex7seg`, `tick_gen`, `key_pulse`), `lab8.sdc` |
-| `prog/` | `*.asm` test programs, `mipsasm.py` (assembler + golden model), generated `.dat`, `.lst`, `_trace.tv` |
-| `tb/` | all unit and processor testbenches, `alu.tv` |
-| `quartus/` | Quartus project `lab8` (revisions `lab8` and `lab8_exp6`) |
+| [`src/rtl/`](src/rtl/) | `mux2`, `adder`, `sl2`, `signext`, `flopr`, `flopenr`, `regfile`, `alu`, `aludec`, `maindec`, `controller`, `datapath`, `mips`, `imem`, `dmem`, `top`, `fetch` |
+| [`src/exp6/`](src/exp6/) | `maindec`, `aludec`, `controller`, `immext`, `datapath`, `mips` with bne and ori |
+| [`src/board/`](src/board/) | `lab8_top.v`, `lab8_top_exp6.v`, `lab8_board.v` (`hex7seg`, `tick_gen`, `key_pulse`), `lab8.sdc` |
+| [`src/prog/`](src/prog/) | `*.asm` test programs, `mipsasm.py` (assembler + golden model), generated `.dat`, `.lst`, `_trace.tv`, `_final.txt` |
+| [`src/quartus/`](src/quartus/) | Quartus project `lab8.qpf` with revisions `lab8` (Exp. 5) and `lab8_exp6` (Exp. 6), program `.dat` files, pin CSV |
+| [`testbench/`](testbench/) | All unit and processor testbenches, `alu.tv`, `run_all.sh` (Icarus), `run_questa.do` (ModelSim / Questa) |
 
-Source files are in [`src/`](src/), testbenches in [`testbench/`](testbench/).
+To rebuild: open `src/quartus/lab8.qpf`, choose the revision (Project > Revisions) and compile. The simulation scripts expect the original project layout (`rtl/`, `exp6/`, `board/`, `prog/`, `tb/` side by side): copy the folders of `src/` and `testbench/` (as `tb/`) into one folder before running them.
 
 ## 5. Simulation Procedure
 
@@ -102,6 +102,8 @@ All testbenches pass (full log: [simulation/sim_log.txt](simulation/sim_log.txt)
 | lw $2, 80($0) at PC 0x38 | ![](simulation/ex4_lw_waveform.jpg) |
 
 ## 7. Hardware Implementation Results
+
+Quartus compilation reports (Flow Summary, Fitter, Analysis & Synthesis and TimeQuest summaries): [`evidence/quartus_reports/`](evidence/quartus_reports/).
 
 | Check | Expected | Observed |
 |---|---|---|
