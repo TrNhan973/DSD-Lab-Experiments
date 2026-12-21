@@ -49,16 +49,18 @@
 
 | File | Description |
 |---|---|
-| `lab2_ex1.v` | `hex7seg` decoder and the display top level |
-| `lab2_ex2.v` | `alu4` (ADD, SUB, AND, OR, XOR, NOT, SHL, SHR with Z, C, V, N) and top level |
-| `lab2_ex3.v` | `d_latch`, `dff_async`, `dff_sync`, `reg_en #(N)` and top level |
-| `lab2_ex4.v` | `tick_gen #(N)`, `bcd_counter #(MAX)` and the MM:SS stopwatch |
-| `lab2_ex5.v` | `knight_rider #(N)`, `lfsr8` and top level |
-| `lab2_ex6.v`, `bcd_counter_vhd.vhd` | Verilog top level using the VHDL BCD counter |
-| `lab2.sdc` | 50 MHz clock constraint |
-| `tb_lab2.v`, `tb_bcd_vhd.vhd` | Self-checking testbenches |
+| `src/lab2_ex1.v` | `hex7seg` decoder and the display top level |
+| `src/lab2_ex2.v` | `alu4` (ADD, SUB, AND, OR, XOR, NOT, SHL, SHR with Z, C, V, N) and top level |
+| `src/lab2_ex3.v` | `d_latch`, `dff_async`, `dff_sync`, `reg_en #(N)` and top level |
+| `src/lab2_ex4.v` | `tick_gen #(N)`, `bcd_counter #(MAX)` and the MM:SS stopwatch |
+| `src/lab2_ex5.v` | `knight_rider #(N)`, `lfsr8` and top level |
+| `src/lab2_ex6.v`, `src/bcd_counter_vhd.vhd` | Verilog top level using the VHDL BCD counter |
+| `src/lab2_bonus_pwm.v`, `src/lab2_die.v` | PWM LED dimmer (bonus) and electronic die (Ex5 question 3) |
+| `src/extras/` | `alu_n.v`, `hex7seg_vhd.vhd`, `hours_counter.v`, `reset_sync.v` (answers to report questions) |
+| `src/lab2.qpf`, `src/lab2.qsf`, `src/lab2.sdc` | Quartus project and 50 MHz clock constraint |
+| [`testbench/`](testbench/) | `tb_lab2.v` (self-checking, all experiments), `tb_bcd_vhd.vhd` (VHDL counter) |
 
-Source files are in [`src/`](src/), testbenches in [`testbench/`](testbench/).
+To rebuild: open `src/lab2.qpf`, set `lab2_exN` as top-level entity and compile.
 
 ## 5. Simulation Procedure
 
@@ -77,6 +79,8 @@ All testbenches pass: `tb_lab2.v` reports **RESULT: 0 errors → PASS** (hex dec
 | Ex5 LFSR and Knight Rider | ![](simulation/ex5_lfsr_knight_rider_waveform.jpg) |
 
 ## 7. Hardware Implementation Results
+
+Quartus compilation reports (Flow Summary, Fitter, Analysis & Synthesis and TimeQuest summaries): [`evidence/quartus_reports/`](evidence/quartus_reports/).
 
 | Exercise | Result on the board | Photo |
 |---|---|---|
