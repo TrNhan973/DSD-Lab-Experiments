@@ -46,12 +46,13 @@ Board I/O diagrams: [E1](evidence/design_e1_board_io.jpg), [E2](evidence/design_
 
 | Folder / file | Description |
 |---|---|
-| `rtl/` | `flopr`, `flopenr`, `adder`, `pc_inc`, `imem`, `fetch`, `mux2`, `signext`, `sl2`, `regfile`, `alu`, `dmem`, `rtype_dp` |
-| `board/` | `lab4_board.v` (`hex7seg`, `tick_gen`, `key_pulse`), `lab4_e1_top.v` ... `lab4_e10_top.v`, `lab4.sdc` |
-| `prog/` | `lab4_prog.asm`, `lab4_prog.dat` (program loaded into the instruction memory) |
-| `tb/` | One self-checking testbench per module, `tb_boards.v`, `alu.tv` |
+| [`src/rtl/`](src/rtl/) | `flopr`, `flopenr`, `adder`, `pc_inc`, `imem`, `fetch`, `mux2`, `signext`, `sl2`, `regfile`, `alu`, `dmem`, `rtype_dp` |
+| [`src/board/`](src/board/) | `lab4_board.v` (`hex7seg`, `tick_gen`, `key_pulse`), `lab4_e1_top.v` ... `lab4_e10_top.v`, `lab4.sdc` |
+| [`src/prog/`](src/prog/) | `lab4_prog.asm`, `lab4_prog.dat`, listing, golden-model trace, `mipsasm.py` |
+| [`src/quartus/`](src/quartus/) | Quartus project `lab4.qpf` / `lab4.qsf` (reads `../rtl`, `../board`) and `lab4_prog.dat` |
+| [`testbench/`](testbench/) | One self-checking testbench per module, `tb_boards.v`, `tb_tables.v`, `alu.tv`, `run_all.sh` |
 
-Source files are in [`src/`](src/), testbenches in [`testbench/`](testbench/).
+To rebuild: open `src/quartus/lab4.qpf`, set `lab4_eN_top` as top-level entity and compile. `run_all.sh` expects the original project layout (`rtl/`, `tb/`, `prog/` side by side): copy `src/rtl`, `src/board`, `src/prog` and `testbench/` (as `tb/`) into one folder before running it.
 
 ## 5. Simulation Procedure
 
@@ -75,6 +76,8 @@ All 13 testbenches print **0 errors → PASS**. Full log: [simulation/sim_log.tx
 | E10 | `tb_rtype_dp` | PASS | ![](simulation/e10_rtype_dp_waveform.jpg) |
 
 ## 7. Hardware Implementation Results
+
+Quartus compilation reports (Flow Summary, Fitter, Analysis & Synthesis and TimeQuest summaries): [`evidence/quartus_reports/`](evidence/quartus_reports/).
 
 Every row of the ten board test tables was observed on the board as expected.
 
