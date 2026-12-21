@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Sun Dec 20 19:52:21 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : lab3
+Top-level Entity Name : lab3_ex4
+Family : Cyclone IV E
+Total logic elements : 301
+    Total combinational functions : 252
+    Dedicated logic registers : 185
+Total registers : 185
+Total pins : 106
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

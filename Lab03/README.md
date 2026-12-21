@@ -48,16 +48,17 @@ Synchronizer and edge detector, Moore and Mealy FSMs, a traffic-light controller
 
 | File | Description |
 |---|---|
-| `lab3_common.v` | `hex7seg`, `tick_gen` (from Lab 2) |
-| `key_pulse.v` | Synchronizer + edge detector, reused in Ex1, Ex2, Ex3, Ex5 |
-| `lab3_ex1.v` | Press counter vs level counter |
-| `lab3_ex2.v`, `seq1011_moore_vhd.vhd` | Moore (5 states) and Mealy (4 states) detectors; VHDL Moore with an enumerated type |
-| `lab3_ex3.v` | `tl_timer` (4-bit down counter), `tl_fsm` (6-state Moore controller), top level |
-| `lab3_ex4.v` | `msg_rom` (32 × 7 synchronous ROM), `scroller` (56-bit shift register), top level |
-| `lab3_ex5.v` | `ram16x8` (read-first RAM), `recorder` (REC / WRITE / PLAY FSM), top level |
-| `tb_lab3.v`, `tb_seq1011_vhd.vhd` | Self-checking testbenches |
+| `src/rtl/lab3_common.v` | `hex7seg`, `tick_gen` (from Lab 2) |
+| `src/rtl/key_pulse.v` | Synchronizer + edge detector, reused in Ex1, Ex2, Ex3, Ex5 |
+| `src/rtl/lab3_ex1.v` | Press counter vs level counter |
+| `src/rtl/lab3_ex2.v`, `src/rtl/seq1011_moore_vhd.vhd` | Moore (5 states) and Mealy (4 states) detectors; VHDL Moore with an enumerated type |
+| `src/rtl/lab3_ex3.v` | `tl_timer` (4-bit down counter), `tl_fsm` (6-state Moore controller), top level |
+| `src/rtl/lab3_ex4.v` | `msg_rom` (32 × 7 synchronous ROM), `scroller` (56-bit shift register), top level |
+| `src/rtl/lab3_ex5.v` | `ram16x8` (read-first RAM), `recorder` (REC / WRITE / PLAY FSM), top level |
+| `src/lab3.qpf`, `src/lab3.qsf`, `src/lab3.sdc` | Quartus project and 50 MHz clock constraint |
+| [`testbench/`](testbench/) | `tb_lab3.v` (31 self-checks), `tb_seq1011_vhd.vhd` (GHDL) |
 
-Source files are in [`src/`](src/), testbenches in [`testbench/`](testbench/).
+To rebuild: open `src/lab3.qpf`, set `lab3_exN` as top-level entity and compile.
 
 ## 5. Simulation Procedure
 
@@ -75,6 +76,8 @@ All experiments were simulated with the self-checking testbench `tb_lab3.v` in I
 | Ex5 record 3C, A5, 81 and play back | ![](simulation/ex5_recorder_waveform.jpg) |
 
 ## 7. Hardware Implementation Results
+
+Quartus compilation reports (Flow Summary, Fitter, Analysis & Synthesis and TimeQuest summaries): [`evidence/quartus_reports/`](evidence/quartus_reports/).
 
 | Exercise | Result on the board | Photo |
 |---|---|---|
