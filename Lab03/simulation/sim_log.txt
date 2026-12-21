@@ -1,0 +1,43 @@
+Lab03 - output of the self-checking testbench tb_lab3.v (Icarus Verilog)
+
+Experiment 1: key_pulse
+PASS Ex1 five presses (short and long) -> presses = 5
+PASS Ex1 exactly one pulse per press
+PASS Ex1 pulse is exactly one clock wide
+PASS Ex1 level counter counts every clock while held
+PASS Ex1 KEY0 clears both counters
+Experiment 2: 1011 detector, Moore and Mealy
+PASS Ex2 11-bit test table (states and outputs)
+PASS Ex2 three detections (HEX5-4 = 03)
+PASS Ex2 LEDR[7:0] = 1011 1011
+Experiment 3: traffic-light controller
+PASS Ex3 reset: NS green, EW red
+PASS Ex3 first phase loaded with 8 s
+PASS Ex3 phase durations 2,1,8,2,1 s (NS_G 8 s at start)
+PASS Ex3 exactly one lamp per road, never green on both roads
+PASS Ex3 pedestrian request remembered (LEDG4 on)
+PASS Ex3 green shortened: HEX0 jumps to 2
+PASS Ex3 yellow after 2 s, request cleared
+PASS Ex3 no shortening when 2 s or less are left
+PASS Ex3 SW17: same sequence ten times faster
+Experiment 4: ROM scroller
+PASS Ex4 displays blank after reset
+PASS Ex4 HEX4-HEX0 = H E L L O
+PASS Ex4 address wraps after 28 characters
+PASS Ex4 student ID (..2 1 2 6 8) then 3 blanks
+PASS Ex4 SW2 pauses the scrolling
+PASS Ex4 SW[1:0]=11 -> 8 characters per second
+Experiment 5: RAM recorder and player
+PASS Ex5 reset: REC, len = 0, addr = 0
+PASS Ex5 three words stored: len = 3, addr = 3
+PASS Ex5 PLAY entered (LEDG1)
+played: a5 81 3c a5 81 3c
+PASS Ex5 playback 3C A5 81 3C ... in a loop
+PASS Ex5 fourth word 0F appended (len = 4)
+PASS Ex5 memory full at len = 16 (LEDG2), extra stores ignored
+PASS Ex5 last word stored at address F
+PASS Ex5 after clear PLAY is not entered
+----------------------------------------------
+31 checks, 0 errors : ALL PASS
+
+VHDL Moore detector (GHDL, tb_seq1011_vhd.vhd): 11 bits, states 1 2 3 4 2 3 4 1 2 3 4, 3 detections - ALL PASS
