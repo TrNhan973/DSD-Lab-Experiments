@@ -1,4 +1,4 @@
-# Lab06: *To be announced*
+# Lab06: Multicycle MIPS Microprocessor on an FPGA Kit
 
 ## 1. Objectives
 

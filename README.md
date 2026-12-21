@@ -29,11 +29,11 @@ Digital System Design Laboratory Experiments
 | Experiment | Title | Status |
 |---|---|---|
 | [Lab01](Lab01/) | Basic Combinational Logic Circuits | Completed |
-| [Lab02](Lab02/) | Seven-Segment Display, ALU, Latches/Flip-Flops and Counters | Completed |
-| [Lab03](Lab03/) | Finite State Machines, Controller–Datapath and Memories | Completed |
+| [Lab02](Lab02/) | Arithmetic, Display and Sequential Building Blocks | Completed |
+| [Lab03](Lab03/) | Finite State Machines, Controller-Datapath Design and Memories (ROM, RAM) | Completed |
 | [Lab04](Lab04/) | Building Blocks of CPU Design | Completed |
-| [Lab05](Lab05/) | Single-Cycle Microprocessor Design | In Progress |
-| [Lab06](Lab06/) | *To be announced* | Not Started |
+| [Lab05](Lab05/) | Single-Cycle Microprocessor Design | Completed |
+| [Lab06](Lab06/) | Multicycle MIPS Microprocessor on an FPGA Kit | In Progress |
 | [Lab07](Lab07/) | *To be announced* | Not Started |
 | [Lab08](Lab08/) | *To be announced* | Not Started |
 
