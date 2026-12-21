@@ -47,28 +47,31 @@ Larger circuits are built hierarchically: the ripple-carry adder chains four ful
 
 ## 4. Source Code Description
 
-| Module | Exercise | Description |
-|---|---|---|
-| `allgate_DF`, `allgate_BH`, `allgate_GL` | Ex1 | Seven logic gates in three styles |
-| `half_adder_dataflow`, `half_adder_behavior`, `half_adder_structeral` | Ex2 | Half adder |
-| `full_adder_DF`, `full_adder_BH`, `full_adder_BH1`, `full_adder`, `full_adder_STRU` | Ex3 | Full adder (dataflow, behavior with `case` and `if-else`, gate-level) |
-| `four_bit_adder_STRU`, `Four_bit_Adder_DF` | Ex4 | 4-bit ripple-carry adder |
-| `mux21_data_flow`, `mux21_Behavioural`, `mux21_structural` | Ex5 | 2:1 multiplexer |
-| `mux41_strutural`, `mux41_df`, `mux41beh_v1`, `mux41beh_v2` | Ex6 | 4:1 multiplexer |
-| 16:1 mux (five 4:1 instances) | Ex7 | Structural 16:1 multiplexer |
-| `lab1_ex1` ... `lab1_ex7` | all | DE2-115 top-level modules |
+| Folder / file | Description |
+|---|---|
+| [`src/ex1_all_gates/`](src/ex1_all_gates/) | `ex1_allgate.v` (`allgate_DF`, `allgate_BH`, `allgate_GL`) and top levels `lab1_ex1_DF/BH/GL.v` |
+| [`src/ex2_half_adder/`](src/ex2_half_adder/) | `ex2_half_adder.v` (dataflow, behavior, structural) and top levels `lab1_ex2_*.v` |
+| [`src/ex3_full_adder/`](src/ex3_full_adder/) | `ex3_full_adder.v` (`full_adder_DF`, `full_adder_BH`, `full_adder_BH1` (case), `full_adder` (if-else), `full_adder_STRU`) and top levels `lab1_ex3_DF/BH/CASE/IF/GL.v` |
+| [`src/ex4_ripple_carry_adder/`](src/ex4_ripple_carry_adder/) | `ex4_rca.v` (`four_bit_adder_STRU`, `Four_bit_Adder_DF`) and top levels `lab1_ex4_*.v` |
+| [`src/ex5_mux2to1/`](src/ex5_mux2to1/) | `ex5_mux21.v` (`mux21_data_flow`, `mux21_Behavioural`, `mux21_structural`) and top levels |
+| [`src/ex6_mux4to1/`](src/ex6_mux4to1/) | `ex6_mux41.v` (`mux41_strutural`, `mux41_df`, `mux41beh_v1`, `mux41beh_v2`) and top levels |
+| [`src/ex7_mux16to1/`](src/ex7_mux16to1/) | `ex7_mux16.v` (`mux16_structural`, five 4:1 muxes) and top level `lab1_ex7.v` |
+| `src/DSD_Lab1.qpf`, `src/DSD_Lab1.qsf` | Quartus project (one project, top-level entity changed per experiment) |
+| [`testbench/`](testbench/) | `tb_ex1.v` ... `tb_ex7.v`, one testbench per experiment |
 
-Source files are in [`src/`](src/), testbenches in [`testbench/`](testbench/).
+To rebuild: open `src/DSD_Lab1.qpf` in Quartus, set the wanted `lab1_exN_*` module as top-level entity and compile.
 
 ## 5. Simulation Procedure
 
-The testbenches for this lab are written as Homework 3 (simulation at home). Each testbench applies every input combination of the truth table and the outputs are compared with the expected truth table values in ModelSim / Icarus Verilog.
+Each experiment has a testbench in [`testbench/`](testbench/) (`tb_ex1.v` ... `tb_ex7.v`). Each testbench applies every input combination of the truth table, and the outputs are compared with the expected truth table values in ModelSim / Icarus Verilog (Homework 3).
 
 ## 6. Simulation Results
 
 The simulation results are reported in Homework 3. This repository contains the hardware results of the lab session (Section 7).
 
 ## 7. Hardware Implementation Results
+
+Quartus compilation reports (Flow Summary, Fitter, Analysis & Synthesis and TimeQuest summaries): [`evidence/quartus_reports/`](evidence/quartus_reports/).
 
 All models were compiled in Quartus with the DE2-115 pin assignment file and tested on the board.
 
