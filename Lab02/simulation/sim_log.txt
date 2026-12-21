@@ -1,0 +1,12 @@
+Lab02 - simulation summary (self-checking testbenches tb_lab2.v and tb_bcd_vhd.vhd)
+Simulators: Icarus Verilog (Verilog), GHDL (VHDL)
+
+tb_lab2.v : RESULT: 0 errors -> PASS
+  Ex1 hex7seg           : 16 patterns
+  Ex2 alu4              : all 2048 input combinations
+  Ex3 storage elements  : d_latch, dff_async, dff_sync, reg_en
+  Ex4 stopwatch         : 01:15 after 75 s, stop and clear (CLK_HZ = 1000)
+  Ex5 LFSR              : period 255; Knight Rider: exactly one LED lit, bounce at both ends
+tb_bcd_vhd.vhd : 37 counts -> 37, 60 counts -> 00, hold and clear: RESULT 0 errors -> PASS
+hex7seg_vhd (with ... select) : checked against the same 16 patterns, 0 errors
+alu_n #(4) vs alu4 : identical outputs for all 2048 input combinations
